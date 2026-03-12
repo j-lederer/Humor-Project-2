@@ -21,12 +21,7 @@ export default async function CaptionsPage() {
   });
 
   const getCaptionText = (cap: Record<string, unknown>) =>
-    (cap.caption_text ||
-      cap.caption ||
-      cap.text ||
-      cap.content ||
-      cap.body ||
-      "N/A") as string;
+    (cap.content || "N/A") as string;
 
   return (
     <div className="space-y-6">
