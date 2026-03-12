@@ -65,7 +65,7 @@ export default async function ImagesPage() {
                       : "N/A"}
                   </td>
                   <td className="px-6 py-4">
-                    <ImageActions mode="row" imageId={image.id} image={image} />
+                    <ImageActions mode="row" imageId={image.id} />
                   </td>
                 </tr>
               ))}
