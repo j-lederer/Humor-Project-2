@@ -30,7 +30,11 @@ export default function UpdateAction({ table, fields, recordId, record }: Update
 
   const handleUpdate = async () => {
     setLoading(true);
-    await supabase.from(table).update(formData).eq("id", recordId);
+    const { data: { user } } = await supabase.auth.getUser();
+    await supabase.from(table).update({
+      ...formData,
+      modified_by_user_id: user?.id,
+    }).eq("id", recordId);
     setShowModal(false);
     setLoading(false);
     router.refresh();

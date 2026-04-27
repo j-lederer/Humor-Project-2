@@ -51,7 +51,12 @@ export default function CrudActions({
 
   const handleCreate = async () => {
     setLoading(true);
-    await supabase.from(table).insert(formData);
+    const { data: { user } } = await supabase.auth.getUser();
+    await supabase.from(table).insert({
+      ...formData,
+      created_by_user_id: user?.id,
+      modified_by_user_id: user?.id,
+    });
     setFormData(Object.fromEntries(fields.map((f) => [f.name, f.type === "boolean" ? false : ""])));
     setShowModal(false);
     setLoading(false);
@@ -61,7 +66,11 @@ export default function CrudActions({
   const handleUpdate = async () => {
     if (!recordId) return;
     setLoading(true);
-    await supabase.from(table).update(formData).eq(idColumn, recordId);
+    const { data: { user } } = await supabase.auth.getUser();
+    await supabase.from(table).update({
+      ...formData,
+      modified_by_user_id: user?.id,
+    }).eq(idColumn, recordId);
     setShowModal(false);
     setLoading(false);
     router.refresh();

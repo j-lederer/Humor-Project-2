@@ -63,6 +63,8 @@ export default function ImageActions({ mode, imageId }: ImageActionsProps) {
       await supabase.from("images").insert({
         url,
         profile_id: user.id,
+        created_by_user_id: user.id,
+        modified_by_user_id: user.id,
       });
       resetModal();
       router.refresh();
@@ -78,8 +80,10 @@ export default function ImageActions({ mode, imageId }: ImageActionsProps) {
     setLoading(true);
     setError(null);
     try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Not authenticated");
       const url = await uploadFile(supabase, file);
-      await supabase.from("images").update({ url }).eq("id", imageId);
+      await supabase.from("images").update({ url, modified_by_user_id: user.id }).eq("id", imageId);
       resetModal();
       router.refresh();
     } catch (err: unknown) {
